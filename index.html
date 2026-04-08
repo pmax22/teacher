@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Enseignant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f14;
+  --surface: #16181f;
+  --surface2: #1e2029;
+  --border: #2a2d3a;
+  --text: #e8eaf0;
+  --muted: #6b6f82;
+  --radius: 18px;
+
+  --accent-classes: #4ade80;
+  --accent-classes-b: #22c55e;
+  --accent-seq: #60a5fa;
+  --accent-seq-b: #3b82f6;
+  --accent-tools: #f5c842;
+  --accent-tools-b: #e07b3f;
+  --accent-usedto: #7c6af7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(14,15,20,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent-classes) 0%, var(--accent-usedto) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.nav-tab {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-tab:hover { color: var(--text); }
+
+.nav-tab.active {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ── PAGES ── */
+.page { display: none; padding: 40px 32px 80px; max-width: 1100px; margin: 0 auto; }
+.page.active { display: block; animation: fadeUp 0.4s ease both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PAGE HEADERS ── */
+.page-header {
+  margin-bottom: 36px;
+}
+
+.page-header .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+}
+
+.page-header p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 300;
+}
+
+/* ── LEVEL GRID ── */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.level-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.level-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.level-btn.quatrieme::before { background: linear-gradient(90deg, #f5c842, #e07b3f); }
+.level-btn.troisieme::before { background: linear-gradient(90deg, #60a5fa, #7c6af7); }
+.level-btn.capa::before { background: linear-gradient(90deg, #4ade80, #22c55e); }
+.level-btn.epi::before { background: linear-gradient(90deg, #f472b6, #ec4899); }
+
+.level-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.level-btn .level-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.level-btn .level-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.level-btn .level-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── CLASS GRID ── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.breadcrumb .crumb-link {
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.breadcrumb .crumb-link:hover { color: var(--text); }
+.breadcrumb .sep { opacity: 0.4; }
+.breadcrumb .current { color: var(--text); font-weight: 500; }
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.class-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+  text-align: left;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.class-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+}
+
+.class-card-bar { height: 3px; width: 100%; }
+.quatrieme .class-card-bar { background: linear-gradient(90deg, #f5c842, #e07b3f); }
+.troisieme .class-card-bar { background: linear-gradient(90deg, #60a5fa, #7c6af7); }
+.capa-class .class-card-bar { background: linear-gradient(90deg, #4ade80, #22c55e); }
+.epi-class .class-card-bar { background: linear-gradient(90deg, #f472b6, #ec4899); }
+
+.class-card-body { padding: 20px 22px; }
+.class-card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.class-card-count { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.class-card-arrow {
+  font-size: 18px;
+  opacity: 0.3;
+  transition: all 0.2s;
+  margin-top: 14px;
+}
+.class-card:hover .class-card-arrow { opacity: 1; transform: translate(3px,-3px); }
+
+/* ── TOOL MODAL / PANEL ── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeIn 0.2s ease;
+}
+.overlay.open { display: flex; align-items: flex-end; justify-content: center; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  animation: slideUp 0.3s cubic-bezier(.4,0,.2,1) both;
+  position: relative;
+}
+
+.panel-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.panel-close:hover { color: var(--text); }
+
+.panel-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+.panel-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+/* Student list */
+.students-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.students-header-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.select-all-btn {
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.select-all-btn:hover { color: var(--text); background: var(--surface2); }
+
+.students-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.student-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.student-chip.absent {
+  background: transparent;
+  border-color: rgba(255,255,255,0.08);
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.student-chip.picked {
+  background: rgba(245,200,66,0.08);
+  border-color: rgba(245,200,66,0.3);
+  color: #f5c842;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Panel controls */
+.panel-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ctrl-btn:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+.ctrl-btn.primary {
+  background: linear-gradient(135deg, var(--accent-classes), var(--accent-classes-b));
+  border-color: transparent;
+  color: #0e0f14;
+}
+.ctrl-btn.primary:hover { filter: brightness(1.1); }
+
+/* Group size selector */
+.group-size-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.group-size-label { font-size: 13px; color: var(--muted); flex: 1; }
+
+.tool-tab {
+  flex: 1;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.tool-tab:hover { color: var(--text); }
+.tool-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.group-size-btns { display: flex; gap: 6px; }
+.size-btn {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.size-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.size-btn.active {
+  background: var(--accent-classes);
+  border-color: transparent;
+  color: #0e0f14;
+}
+
+/* Results */
+.result-area {
+  margin-top: 8px;
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 10px;
+}
+
+.result-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 10px;
+  animation: fadeDown 0.3s ease both;
+}
+
+.result-box.picked-result {
+  text-align: center;
+  padding: 32px;
+}
+
+.picked-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--accent-classes) 0%, var(--accent-usedto) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.group-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.group-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* ── SEQUENCES PAGE ── */
+.seq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.seq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.seq-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+}
+.seq-card-bar { height: 3px; }
+.seq-card-body { padding: 22px 24px 20px; }
+.seq-card-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.seq-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+.seq-card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.seq-card-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.seq-pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.seq-arrow { font-size: 16px; opacity: 0.4; transition: all 0.2s; }
+.seq-card:hover .seq-arrow { transform: translate(3px,-3px); opacity: 1; }
+
+/* ── QUICK LINK CARDS ── */
+.quick-link-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+}
+.quick-link-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.1);
+}
+.ql-bar { height: 3px; flex-shrink: 0; }
+.ql-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  flex: 1;
+}
+.ql-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ql-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.ql-desc { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+.ql-footer {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ql-url { font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0.3px; }
+.ql-arrow { font-size: 15px; opacity: 0.35; transition: all 0.2s; }
+.quick-link-card:hover .ql-arrow { opacity: 1; transform: translate(3px,-3px); }
+
+/* ── TOOLS FRAME ── */
+.tools-frame-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.tools-frame-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-tools), var(--accent-tools-b));
+}
+
+.tools-iframe {
+  width: 100%;
+  height: calc(100vh - 240px);
+  min-height: 500px;
+  border: none;
+  display: block;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 60px; }
+  nav { padding: 16px; flex-direction: column; gap: 12px; }
+  .nav-tabs { width: 100%; justify-content: center; }
+  .nav-tab { padding: 7px 14px; font-size: 12px; }
+  .level-grid { grid-template-columns: repeat(2, 1fr); }
+  .class-grid { grid-template-columns: 1fr; }
+  .panel { padding: 24px 20px; border-radius: 20px 20px 0 0; }
+  .panel-controls { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">Espace Enseignant</div>
+    <div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px;letter-spacing:0.2px;">Site de M. Pernak · Anglais · Mayenne (53)</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('classes')">Mes Classes</button>
+    <button class="nav-tab" onclick="showPage('sequences')">Mes Séquences</button>
+    <button class="nav-tab" onclick="showPage('tools')">Outils</button>
+  </div>
+</nav>
+
+<!-- PAGE: CLASSES -->
+<div id="page-classes" class="page active">
+
+  <!-- Level selection view -->
+  <div id="view-levels">
+    <div class="page-header">
+      <div class="tag">👩‍🏫 Gestion</div>
+      <h2>Mes <span style="background:linear-gradient(135deg,#4ade80,#7c6af7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Classes</span></h2>
+      <p>Sélectionne un niveau pour accéder aux élèves.</p>
+    </div>
+    <div class="level-grid">
+      <button class="level-btn quatrieme" onclick="showLevel('4eme')">
+        <div class="level-icon">📘</div>
+        <div class="level-name">4ème</div>
+        <div class="level-count">3 classes · 48 élèves</div>
+      </button>
+      <button class="level-btn troisieme" onclick="showLevel('3eme')">
+        <div class="level-icon">📗</div>
+        <div class="level-name">3ème</div>
+        <div class="level-count">3 classes · 60 élèves</div>
+      </button>
+      <button class="level-btn capa" onclick="showLevel('capa')">
+        <div class="level-icon">📙</div>
+        <div class="level-name">CAPa</div>
+        <div class="level-count">2 classes · 32 élèves</div>
+      </button>
+      <button class="level-btn epi" onclick="showLevel('epi')">
+        <div class="level-icon">💻</div>
+        <div class="level-name">EPI</div>
+        <div class="level-count">1 classe · 12 élèves</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Class list view (hidden initially) -->
+  <div id="view-classes" style="display:none;">
+    <div class="breadcrumb">
+      <span class="crumb-link" onclick="showView('levels')">Mes Classes</span>
+      <span class="sep">›</span>
+      <span class="current" id="level-name-display"></span>
+    </div>
+    <div class="class-grid" id="class-cards-container"></div>
+  </div>
+
+</div>
+
+<!-- PAGE: SEQUENCES -->
+<div id="page-sequences" class="page">
+  <div class="page-header">
+    <div class="tag">📚 Progressions</div>
+    <h2>Mes <span style="background:linear-gradient(135deg,#60a5fa,#7c6af7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Séquences</span></h2>
+    <p>Progressions annuelles et séquences pédagogiques.</p>
+  </div>
+  <div class="seq-grid">
+
+    <a class="seq-card" href="progression_3eme.html">
+      <div class="seq-card-bar" style="background:linear-gradient(90deg,#60a5fa,#7c6af7);"></div>
+      <div class="seq-card-body">
+        <div class="seq-card-eyebrow" style="color:#60a5fa;">3ème · Progression</div>
+        <div class="seq-card-title">Progression annuelle 3ème</div>
+        <div class="seq-card-desc">Planification des séquences et objectifs pédagogiques pour le niveau 3ème.</div>
+      </div>
+      <div class="seq-card-footer">
+        <span class="seq-pill">Annuel</span>
+        <span class="seq-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="seq-card" href="progression_4eme.html">
+      <div class="seq-card-bar" style="background:linear-gradient(90deg,#f5c842,#e07b3f);"></div>
+      <div class="seq-card-body">
+        <div class="seq-card-eyebrow" style="color:#f5c842;">4ème · Progression</div>
+        <div class="seq-card-title">Progression annuelle 4ème</div>
+        <div class="seq-card-desc">Planification des séquences et objectifs pédagogiques pour le niveau 4ème.</div>
+      </div>
+      <div class="seq-card-footer">
+        <span class="seq-pill">Annuel</span>
+        <span class="seq-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="seq-card" href="progression_capa1.html">
+      <div class="seq-card-bar" style="background:linear-gradient(90deg,#4ade80,#22c55e);"></div>
+      <div class="seq-card-body">
+        <div class="seq-card-eyebrow" style="color:#4ade80;">CAPa 1 · Progression</div>
+        <div class="seq-card-title">Progression annuelle CAPa 1</div>
+        <div class="seq-card-desc">Planification pour la première année de CAPa, axée sur les compétences de base.</div>
+      </div>
+      <div class="seq-card-footer">
+        <span class="seq-pill">Annuel</span>
+        <span class="seq-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="seq-card" href="progression_capa2.html">
+      <div class="seq-card-bar" style="background:linear-gradient(90deg,#34d399,#10b981);"></div>
+      <div class="seq-card-body">
+        <div class="seq-card-eyebrow" style="color:#34d399;">CAPa 2 · Progression</div>
+        <div class="seq-card-title">Progression annuelle CAPa 2</div>
+        <div class="seq-card-desc">Planification pour la deuxième année de CAPa, consolidation et approfondissement.</div>
+      </div>
+      <div class="seq-card-footer">
+        <span class="seq-pill">Annuel</span>
+        <span class="seq-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="seq-card" href="epi_numerique.html">
+      <div class="seq-card-bar" style="background:linear-gradient(90deg,#f472b6,#ec4899);"></div>
+      <div class="seq-card-body">
+        <div class="seq-card-eyebrow" style="color:#f472b6;">EPI · Séquence</div>
+        <div class="seq-card-title">EPI Création numérique</div>
+        <div class="seq-card-desc">Projet interdisciplinaire centré sur la création numérique et les outils collaboratifs.</div>
+      </div>
+      <div class="seq-card-footer">
+        <span class="seq-pill">Interdisciplinaire</span>
+        <span class="seq-arrow">↗</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- PAGE: TOOLS -->
+<div id="page-tools" class="page">
+  <div class="page-header">
+    <div class="tag">🛠 Ressources</div>
+    <h2><span style="background:linear-gradient(135deg,#f5c842,#e07b3f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Outils</span></h2>
+    <p>Exercices interactifs et ressources pédagogiques.</p>
+  </div>
+
+  <!-- Quick links -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:28px;">
+
+    <a class="quick-link-card" href="https://www.canva.com" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#7c3aed,#a855f7);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(124,58,237,0.12);border-color:rgba(124,58,237,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="url(#cg)"/>
+            <defs><linearGradient id="cg" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+            <text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="white" font-family="sans-serif">C</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">Canva</div>
+          <div class="ql-desc">Créer des supports visuels</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">canva.com</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="quick-link-card" href="https://www.ecoledirecte.com/login" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#0ea5e9,#38bdf8);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#eg)"/>
+            <defs><linearGradient id="eg" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+            <text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="white" font-family="sans-serif">ED</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">EcoleDirecte</div>
+          <div class="ql-desc">Notes, vie scolaire, cahier de textes</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">ecoledirecte.com</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="quick-link-card" href="https://pmax22.github.io/englishactivities/" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#f5c842,#e07b3f);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#eag)"/>
+            <defs><linearGradient id="eag" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#f5c842"/><stop offset="1" stop-color="#e07b3f"/></linearGradient></defs>
+            <text x="12" y="11" text-anchor="middle" font-size="7" font-weight="700" fill="white" font-family="sans-serif">EN</text>
+            <text x="12" y="18" text-anchor="middle" font-size="7" font-weight="700" fill="white" font-family="sans-serif">ACT</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">English Activities</div>
+          <div class="ql-desc">Exercices interactifs en anglais</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">pmax22.github.io/englishactivities</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="quick-link-card" href="https://classroomscreen.com" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#6366f1,#8b5cf6);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="14" rx="3" fill="url(#csg)"/>
+            <rect x="9" y="18" width="6" height="2" rx="1" fill="url(#csg2)"/>
+            <rect x="7" y="20" width="10" height="1.5" rx="0.75" fill="url(#csg2)"/>
+            <defs>
+              <linearGradient id="csg" x1="2" y1="4" x2="22" y2="18"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+              <linearGradient id="csg2" x1="7" y1="18" x2="17" y2="22"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            </defs>
+            <rect x="4" y="6" width="16" height="10" rx="1.5" fill="rgba(255,255,255,0.15)"/>
+            <text x="12" y="13" text-anchor="middle" font-size="6" font-weight="700" fill="white" font-family="sans-serif">CS</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">Classroomscreen</div>
+          <div class="ql-desc">Tableau blanc interactif en ligne</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">classroomscreen.com</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="quick-link-card" href="https://eduscol.education.fr" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#1d4ed8,#3b82f6);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(29,78,216,0.12);border-color:rgba(29,78,216,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#edg)"/>
+            <defs><linearGradient id="edg" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#1d4ed8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+            <text x="12" y="11" text-anchor="middle" font-size="6.5" font-weight="700" fill="white" font-family="sans-serif">édu</text>
+            <text x="12" y="18" text-anchor="middle" font-size="6.5" font-weight="700" fill="white" font-family="sans-serif">scol</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">Éduscol</div>
+          <div class="ql-desc">Ressources Ministère Éducation nationale</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">eduscol.education.fr</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="quick-link-card" href="https://www.chlorofil.fr" target="_blank" rel="noopener">
+      <div class="ql-bar" style="background:linear-gradient(90deg,#16a34a,#4ade80);"></div>
+      <div class="ql-body">
+        <div class="ql-icon" style="background:rgba(22,163,74,0.12);border-color:rgba(22,163,74,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#cfg)"/>
+            <defs><linearGradient id="cfg" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#16a34a"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
+            <path d="M12 5 C8 5 5 8 5 12 C5 14 6 15.5 7.5 16.5 C7.5 16.5 8 13 12 11 C16 13 16.5 16.5 16.5 16.5 C18 15.5 19 14 19 12 C19 8 16 5 12 5Z" fill="rgba(255,255,255,0.9)"/>
+            <rect x="11.2" y="11" width="1.6" height="7" rx="0.8" fill="rgba(255,255,255,0.9)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ql-name">ChloroFil</div>
+          <div class="ql-desc">Enseignement agricole professionnel</div>
+        </div>
+      </div>
+      <div class="ql-footer">
+        <span class="ql-url">chlorofil.fr</span>
+        <span class="ql-arrow">↗</span>
+      </div>
+    </a>
+
+  </div>
+
+</div>
+
+
+<!-- STUDENT PANEL OVERLAY -->
+<div class="overlay" id="student-overlay" onclick="closePanel(event)">
+  <div class="panel" id="student-panel">
+    <button class="panel-close" onclick="closeOverlay()">✕</button>
+    <div class="panel-title" id="panel-class-name"></div>
+    <div class="panel-subtitle" id="panel-class-count"></div>
+
+    <div class="students-header">
+      <div class="students-header-label">Élèves présents</div>
+      <button class="select-all-btn" onclick="toggleAllStudents()">Tout sélectionner</button>
+    </div>
+    <div class="students-grid" id="students-container"></div>
+
+    <!-- Tool tabs -->
+    <div style="display:flex;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:20px;">
+      <button class="tool-tab active" id="tab-picker" onclick="switchTool('picker')">🎲 Tirer au sort</button>
+      <button class="tool-tab" id="tab-groups" onclick="switchTool('groups')">👥 Former des groupes</button>
+    </div>
+
+    <!-- Random picker -->
+    <div id="tool-picker">
+      <div class="panel-controls">
+        <button class="ctrl-btn primary" onclick="runPicker()">🎲 Tirer au sort</button>
+        <button class="ctrl-btn" id="reset-picker-btn" onclick="resetPicker()" style="display:none;flex:0;padding:12px 16px;" title="Remettre tout le monde dans la pool">↺ Reset</button>
+      </div>
+      <div class="result-area" id="picker-result"></div>
+    </div>
+
+    <!-- Group maker -->
+    <div id="tool-groups" style="display:none;">
+      <div class="group-size-row">
+        <div class="group-size-label">Taille des groupes</div>
+        <div class="group-size-btns" id="size-btns">
+          <button class="size-btn" onclick="setSize(2)">2</button>
+          <button class="size-btn active" onclick="setSize(3)">3</button>
+          <button class="size-btn" onclick="setSize(4)">4</button>
+          <button class="size-btn" onclick="setSize(5)">5</button>
+          <button class="size-btn" onclick="setSize(6)">6</button>
+        </div>
+      </div>
+      <div class="panel-controls">
+        <button class="ctrl-btn primary" onclick="runGroups()">✨ Créer les groupes</button>
+      </div>
+      <div class="result-area" id="groups-result"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────
+const CLASSES = {
+  '4eme': {
+    label: '4ème',
+    colorClass: 'quatrieme',
+    classes: [
+      { id: '4ea1', name: '4EA1', students: ['Maëlys','Enora','Maxime','Clément','Mathis','Djyliana','Melvin','Clovis','Hoani','Norah','EnzoL','Chloée','Hugo','EnzoS','Malo','Paul'] },
+      { id: '4ea2', name: '4EA2', students: ['Clémence','Abigaelle','Timo','Naëlle','MaxenceH','Alicya','Emmy','Rosemary','Edan','MaxenceM','Tigan','Laurine','Cyprien','Nathan','Alan','Camille'] },
+      { id: '4ea3', name: '4EA3', students: ['Théo','Alicia','Tom','Miléna','JonasG','LolaG','Yaël','Eshana','JonasL','Arthur','Jane','Timéo','LolaP','Zoe','Mathieu','Abby'] },
+    ]
+  },
+  '3eme': {
+    label: '3ème',
+    colorClass: 'troisieme',
+    classes: [
+      { id: '3ea1', name: '3EA1', students: ['Atif','Lorine','Thaïs','Leony','Laélyne','Romane','Nathan','Baptiste','Mathéo','Paul','Mila','Gabin','Arwen','Cyrielle','Noame','Yanis','Aésa','Louis','Suzie','Maï-ly'] },
+      { id: '3ea2', name: '3EA2', students: ['Maddylou','Corantain','Nathaël','Ewen','Evan','Romane','Mahé','Clémence','Baptiste','Chloé','Elliot','Kilian','Sheyline','Mathew','Maëlle','Pauline','Noha','Léo','Maxence','Ambre'] },
+      { id: '3ea3', name: '3EA3', students: ['Sasha','Yaël','Mathis','Eva','Maxime','Mahé','Elsa','Maëva','Jérémy','Mathilda','Chloé','Arthur','Gabin','Mathys','Ines','Yann','Enora','Zoé','Nathan','Etzio'] },
+    ]
+  },
+  'capa': {
+    label: 'CAPa',
+    colorClass: 'capa-class',
+    classes: [
+      { id: 'capa1', name: 'CAPa 1', students: ['Mohamed-Amine','Manon','Alicia','Shanna','Zïa','Dean','Marine','Océane','Timéo','Amélie','Maëline','Elyna','Lyna','Louane','Faustine','Candice'] },
+      { id: 'capa2', name: 'CAPa 2', students: ['Cathy','Kenza','Marion','Emy','Emma','Sara','Mélina','Toirfane','Eugénie','Chloé','Lyna','Zoé','Orlane','Kayla','Brandon','Manon'] },
+    ]
+  },
+  'epi': {
+    label: 'EPI',
+    colorClass: 'epi-class',
+    classes: [
+      { id: 'epi1', name: 'EPI Numérique', students: ['Alicia','Timo','Maxime','Tom','Mathis','Lola','Maxence','Norah','EnzoL','Alan','Malo','Camille'] },
+    ]
+  }
+};
+
+let currentClass = null;
+let absent = new Set();
+let pickedStudents = new Set();
+let groupSize = 3;
+let currentTool = 'picker';
+
+// ─── NAVIGATION ─────────────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function showLevel(levelKey) {
+  const level = CLASSES[levelKey];
+  document.getElementById('level-name-display').textContent = level.label;
+  const container = document.getElementById('class-cards-container');
+  container.innerHTML = '';
+
+  level.classes.forEach(cls => {
+    const card = document.createElement('div');
+    card.className = 'class-card ' + level.colorClass;
+    card.onclick = () => openPanel(levelKey, cls.id, 'picker');
+    card.innerHTML = `
+      <div class="class-card-bar"></div>
+      <div class="class-card-body">
+        <div class="class-card-name">${cls.name}</div>
+        <div class="class-card-count">${cls.students.length} élèves</div>
+        <div class="class-card-arrow">↗</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  showView('classes');
+}
+
+function showView(view) {
+  document.getElementById('view-levels').style.display = view === 'levels' ? 'block' : 'none';
+  document.getElementById('view-classes').style.display = view === 'classes' ? 'block' : 'none';
+}
+
+// ─── PANEL ──────────────────────────────────────────────────────────────
+function openPanel(levelKey, classId, tool) {
+  const level = CLASSES[levelKey];
+  currentClass = level.classes.find(c => c.id === classId);
+  absent = new Set();
+  pickedStudents = new Set();
+  groupSize = 3;
+
+  document.getElementById('panel-class-name').textContent = currentClass.name;
+  document.getElementById('panel-class-count').textContent = currentClass.students.length + ' élèves';
+
+  renderStudents();
+  switchTool(tool);
+  clearResults();
+
+  document.getElementById('student-overlay').classList.add('open');
+}
+
+function closeOverlay() {
+  document.getElementById('student-overlay').classList.remove('open');
+}
+
+function closePanel(e) {
+  if (e.target === document.getElementById('student-overlay')) closeOverlay();
+}
+
+function renderStudents() {
+  const container = document.getElementById('students-container');
+  container.innerHTML = '';
+  currentClass.students.forEach(name => {
+    const chip = document.createElement('div');
+    let cls = 'student-chip';
+    if (absent.has(name)) cls += ' absent';
+    else if (pickedStudents.has(name)) cls += ' picked';
+    chip.className = cls;
+    chip.textContent = name;
+    chip.onclick = () => toggleStudent(name, chip);
+    container.appendChild(chip);
+  });
+}
+
+function toggleStudent(name, chip) {
+  if (absent.has(name)) {
+    absent.delete(name);
+    chip.classList.remove('absent');
+  } else {
+    absent.add(name);
+    chip.classList.add('absent');
+  }
+  clearResults();
+}
+
+function toggleAllStudents() {
+  const allAbsent = absent.size === currentClass.students.length;
+  absent = allAbsent ? new Set() : new Set(currentClass.students);
+  renderStudents();
+  clearResults();
+}
+
+function getPresent() {
+  return currentClass.students.filter(s => !absent.has(s));
+}
+
+function getPickable() {
+  return currentClass.students.filter(s => !absent.has(s) && !pickedStudents.has(s));
+}
+
+// ─── TOOLS ──────────────────────────────────────────────────────────────
+function switchTool(tool) {
+  currentTool = tool;
+  document.getElementById('tool-picker').style.display = tool === 'picker' ? 'block' : 'none';
+  document.getElementById('tool-groups').style.display = tool === 'groups' ? 'block' : 'none';
+  document.getElementById('tab-picker').classList.toggle('active', tool === 'picker');
+  document.getElementById('tab-groups').classList.toggle('active', tool === 'groups');
+  clearResults();
+}
+
+function clearResults() {
+  document.getElementById('picker-result').innerHTML = '';
+  document.getElementById('groups-result').innerHTML = '';
+}
+
+function runPicker() {
+  const pickable = getPickable();
+  if (pickable.length === 0) {
+    const present = getPresent();
+    if (present.length === 0) {
+      document.getElementById('picker-result').innerHTML = '<div class="result-box" style="color:var(--muted);text-align:center;">Aucun élève présent !</div>';
+    } else {
+      document.getElementById('picker-result').innerHTML = '<div class="result-box" style="color:var(--muted);text-align:center;">Tout le monde a déjà été tiré au sort !<br><span style="font-size:12px;opacity:0.6;">Clique sur ↺ Reset pour recommencer.</span></div>';
+    }
+    return;
+  }
+  const picked = pickable[Math.floor(Math.random() * pickable.length)];
+  pickedStudents.add(picked);
+  renderStudents();
+  const remaining = getPickable().length;
+  document.getElementById('reset-picker-btn').style.display = '';
+  document.getElementById('picker-result').innerHTML = `
+    <div class="result-box picked-result">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Élève sélectionné·e</div>
+      <div class="picked-name">${picked}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:14px;opacity:0.7;">${remaining} élève${remaining !== 1 ? 's' : ''} restant${remaining !== 1 ? 's' : ''}</div>
+    </div>`;
+}
+
+function resetPicker() {
+  pickedStudents = new Set();
+  document.getElementById('reset-picker-btn').style.display = 'none';
+  document.getElementById('picker-result').innerHTML = '';
+  renderStudents();
+}
+
+function setSize(n) {
+  groupSize = n;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('groups-result').innerHTML = '';
+}
+
+function runGroups() {
+  const present = getPresent();
+  if (present.length === 0) {
+    document.getElementById('groups-result').innerHTML = '<div class="result-box" style="color:var(--muted);text-align:center;">Aucun élève présent !</div>';
+    return;
+  }
+
+  const shuffled = [...present].sort(() => Math.random() - 0.5);
+  const numGroups = Math.ceil(shuffled.length / groupSize);
+  const groups = Array.from({length: numGroups}, () => []);
+  shuffled.forEach((s, i) => groups[i % numGroups].push(s));
+
+  let html = '<div class="groups-grid">';
+  groups.forEach((g, i) => {
+    html += `
+      <div class="result-box" style="margin-bottom:0;">
+        <div class="group-label">Groupe ${i + 1} <span style="opacity:0.5;">· ${g.length}</span></div>
+        <div class="group-chips">${g.map(s => `<span class="group-chip">${s}</span>`).join('')}</div>
+      </div>`;
+  });
+  html += '</div>';
+
+  document.getElementById('groups-result').innerHTML = html;
+}
+</script>
+</body>
+</html>
